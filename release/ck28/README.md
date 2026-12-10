@@ -1,3 +1,18 @@
+---
+language:
+  - zh
+license: apache-2.0
+base_model: Qwen/Qwen2.5-7B-Instruct
+library_name: peft
+tags:
+  - qlora
+  - lora
+  - lyrics
+  - chinese
+  - songwriting
+pipeline_tag: text-generation
+---
+
 # 许嵩歌词提词器 · LoRA (Qwen2.5-7B-Instruct, epoch 2)
 
 这是「**许嵩歌词提词器**」项目里挑出来的那个 checkpoint：Qwen2.5-7B-Instruct 上的 QLoRA 适配器，
@@ -28,9 +43,9 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 base = "Qwen/Qwen2.5-7B-Instruct"
-tok = AutoTokenizer.from_pretrained("Adrift-kami/xusong-lyric-lora")   # 换成实际上传后的 repo id
+tok = AutoTokenizer.from_pretrained("Adrift-Kami/xusong-lyric-lora")
 model = AutoModelForCausalLM.from_pretrained(base, torch_dtype="auto", device_map="auto")
-model = PeftModel.from_pretrained(model, "<repo-id>")
+model = PeftModel.from_pretrained(model, "Adrift-Kami/xusong-lyric-lora")
 
 msgs = [{"role": "user", "content": "写一段许嵩风格的歌词"}]
 ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt").to(model.device)

@@ -66,6 +66,7 @@
 ├── fewshot_test.py     不训练、纯 prompt 的基线对照
 ├── Modelfile           ollama 用的 14B Q4 模型定义（另一条验证路线）
 ├── make_chart.py       生成上方那张对比图（数据取自 trainer_state.json）
+├── release/ck28/       待发布的适配器 + 模型卡（权重不入库，已传到 HF 私有仓）
 ├── data/               训练集与历次候选（candidates_*.jsonl 是实验证据）
 ├── models/             基座权重（不入库）
 ├── out*/               LoRA 产物与 checkpoint（不入库）
@@ -131,6 +132,10 @@ RAG 检索场景（16.5 万句索引）→ 本模型出碎片 → 人挑/改写 
 - **成品**：整首歌《清单》从 v1 改到 v9，过程与"为什么改"都写在那份记录里
 
 ## 八、仓库里**没有**什么（以及为什么）
+
+> **权重已经托管出去了**：Hugging Face **私有**仓 [`Adrift-Kami/xusong-lyric-lora`](https://huggingface.co/Adrift-Kami/xusong-lyric-lora)
+> ——88MB，只含 `ck28`（epoch 2）的适配器 + tokenizer + 模型卡，基座仍是 `Qwen/Qwen2.5-7B-Instruct`。
+> 私有仓匿名访问返回 401（已实测），要拉取必须登录被授权的账号。
 
 | 没入库 | 大小 | 为什么 | 怎么重建 |
 |---|---|---|---|
