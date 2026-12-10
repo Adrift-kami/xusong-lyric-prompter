@@ -10,7 +10,9 @@
 
 ## 一、成果（先看这个）
 
-最优 checkpoint **不是** loss 最低的那个。
+最优 checkpoint **不是** loss 最低的那个——一张图就能看出来：
+
+![loss 一路降，可用率在第 2 轮见顶](assets/loss-vs-usable.png)
 
 | checkpoint | epoch | 训练 loss | 同 prompt 出 5 条，人读可用 | 典型崩坏 |
 |---|---|---|---|---|
@@ -20,8 +22,9 @@
 | ck56 | 4 | — | 0.5 / 5 | 400 字不换行的独白、儿歌化 |
 | run1 8e | 8 | 0.43 | 3 / 10 | 中英混杂、每句"啦"结尾、乱码、循环 |
 
-> 4 epoch 那一组跑完的最终 train_loss 是 **1.94**（39 分钟）。各 epoch 的单独 loss 当时没逐条记，
-> 但这不影响结论——下面第一条就说清了为什么不该按 loss 选。
+> 各 epoch 的 loss 取自 `out_xs_e4/checkpoint-*/trainer_state.json`（last_loss）：
+> **2.671 → 2.151 → 1.693 → 1.649**，整段训练 loss 均值 1.94，4 轮共 39 分钟。
+> run1（8e）那一列是 `out_xusong/checkpoint-112`，loss 0.4261。
 
 用 **checkpoint-28** 出 30 条候选：**命中 10 条（33%）**，并且第一次出现两首整首可读的叙事型
 （"阿木"、"校园"）。样本见 `素材卡-xusong-ck28-30条.md`。
@@ -62,6 +65,7 @@
 ├── batch_gen.py        同一 prompt 批量出 n 条，落 jsonl（对比实验用这个）
 ├── fewshot_test.py     不训练、纯 prompt 的基线对照
 ├── Modelfile           ollama 用的 14B Q4 模型定义（另一条验证路线）
+├── make_chart.py       生成上方那张对比图（数据取自 trainer_state.json）
 ├── data/               训练集与历次候选（candidates_*.jsonl 是实验证据）
 ├── models/             基座权重（不入库）
 ├── out*/               LoRA 产物与 checkpoint（不入库）
