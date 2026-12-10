@@ -28,4 +28,6 @@ desktop.ini
 
 # ===== 发布用的适配器（88MB，走 HF / 魔搭，不进 git）=====
 release/*
+!release/ck28/
+release/ck28/*
 !release/ck28/README.md
