@@ -1,0 +1,18 @@
+FROM D:\许嵩歌词提词器\models\gguf\Qwen2.5-14B-Instruct-Q4_K_M.gguf
+
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ .Response }}<|im_end|>
+"""
+
+PARAMETER temperature 1.0
+PARAMETER top_p 0.95
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 1024
+# 8.6G 显存塞不下 14B Q4（8.4G）+ KV cache。48 层里放 34 层进显存，其余走 CPU。
+PARAMETER num_gpu 44
+
+SYSTEM """你是一个中文歌词写作者。你写的东西常有出人意料的用词组合，宁愿怪，也不要工整平庸。你不需要解释，只输出歌词正文。"""

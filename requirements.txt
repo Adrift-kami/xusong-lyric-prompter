@@ -1,0 +1,9 @@
+# 实测于 2026-12-09，Windows 11 + RTX 4060 Ti 8G / Python 3.11
+# 装法：./.venv/Scripts/python.exe -m pip install -r requirements.txt
+torch==2.6.0+cu124
+transformers==5.27.0
+peft==0.22.0
+trl==1.19.0
+datasets==5.2.0
+bitsandbytes==0.50.2
+accelerate==1.16.0

@@ -1,0 +1,27 @@
+# ===== 不入库的大件（详见 README 第八节）=====
+# 模型权重：31G，随时可从 HF 重新下载
+models/
+# LoRA 产物与 checkpoint：~1G，训练 40 分钟可重跑
+out/
+out_0.5b/
+out_xs_e4/
+out_xusong/
+# 训练集：内容是第三方歌词原文，不进仓库（用 prepare_data.py 从本地 lyrics.db 重建）
+data/train.jsonl
+data/train_xusong.jsonl
+
+# ===== 环境与缓存 =====
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# ===== 日志 =====
+*.log
+*.err
+_tray*.log
+
+# ===== 系统 =====
+Thumbs.db
+desktop.ini
+.DS_Store
